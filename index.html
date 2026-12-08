@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="DSH">
+<title>DSH</title>
+<style>
+  html,body{margin:0;height:100%;background:#0d1117;color:#e6edf3;font-family:-apple-system,system-ui,sans-serif}
+  .wrap{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;box-sizing:border-box}
+  .spin{width:34px;height:34px;border:3px solid #30363d;border-top-color:#58a6ff;border-radius:50%;animation:r .9s linear infinite}
+  @keyframes r{to{transform:rotate(360deg)}}
+  p{font-size:15px;color:#8b949e;margin:0;text-align:center}
+  code{color:#58a6ff;font-size:13px;word-break:break-all}
+  a{color:#58a6ff}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="spin"></div>
+  <p>正在找今天的地址…</p>
+  <p><code id="shown"></code></p>
+</div>
+<script>
+var FALLBACK = 'https://2ecce5c7.r41.cpolar.top/web/';
+function go(u){ document.getElementById('shown').textContent = u; location.replace(u); }
+setTimeout(function(){ go(FALLBACK); }, 1000);
+</script>
+</body>
+</html>
